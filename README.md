@@ -98,7 +98,9 @@ For the available setup notes, ROS2 workflow, and technical milestone records, s
 
 ## Project Status
 
-Implemented work currently reaches accumulated local mapping:
+> **Latest work is on a branch.** Lane perception, global route planning and RoutePlan ↔ LaneMap association live on [`feature/route-lane-association`](https://github.com/DonFisto/vision-segmentation-autonomous-driving/tree/feature/route-lane-association), not yet merged into `main`. See that branch's README for the current status.
+
+On `main`, implemented work reaches accumulated local mapping:
 
 ```text
 segmentation
