@@ -24,7 +24,7 @@ temporal tracking + hero odometry             ego + goal association -> A*
 rolling local LaneMap                         global RoutePlan
         |                                            |
         +--------> RoutePlan ↔ LaneMap association <--+
-                   [NEXT; NOT IMPLEMENTED]
+                   [IMPLEMENTED; diagnostics only]
                               |
                    behavior/maneuver planning [FUTURE]
                               |
@@ -33,11 +33,11 @@ rolling local LaneMap                         global RoutePlan
                    trajectory tracking/control [FUTURE]
 ```
 
-LaneMap and RoutePlan publish world geometry in direct `carla_world`, but own separate geometry, identifier, and revision semantics. Global routing does not consume LaneMap yet. Uncertain or missing perception is not replaced with simulator-map geometry.
+LaneMap and RoutePlan publish world geometry in direct `carla_world`, but own separate geometry, identifier, and revision semantics. The association layer compares them only by geometry and publishes diagnostics; global routing does not consume LaneMap, and nothing downstream acts on the association yet. Uncertain or missing perception is not replaced with simulator-map geometry.
 
 ## Project Status
 
-**Current milestones — implemented as of 2026-09-16:**
+**Current milestones — implemented as of 2026-11-08:**
 
 - ✓ Lane-specific road-marking segmentation and metric BEV lane geometry.
 - ✓ Geometric/context filtering, curve fitting, temporal lane tracking, and odometry propagation.
@@ -46,10 +46,11 @@ LaneMap and RoutePlan publish world geometry in direct `carla_world`, but own se
 - ✓ Dijkstra baseline, A* production search, and ego/goal graph association.
 - ✓ Valid/invalid `RoutePlan` publication.
 - ✓ Planning/Foxglove visualization and reproducible startup tooling.
+- ✓ RoutePlan ↔ LaneMap association: route window by arc length, lateral and heading error, route coverage and continuity, temporal confirmation, rejection of stale, replayed or earlier-session evidence, and a structured status with a reason for every decision. The status is observability only and never authorizes driving. Covered by unit and synthetic ROS tests; CARLA runtime validation of this layer is pending.
 
 Development runtime validation is recorded in the [lane perception, tracking, and mapping milestone](docs/milestones/lane_perception_tracking_mapping.md) and [global route planning milestone](docs/milestones/global_route_planning.md).
 
-**NEXT:** RoutePlan ↔ LaneMap association. `feature/route-lane-association` starts from the completed routing/startup checkpoint; association is not implemented.
+**NEXT:** a simple local reference/trajectory planner built on accepted associations, then one tracking controller, then repeatable closed-loop evaluation (tracking error, completion, latency). This branch is not merged into `main` yet.
 
 **FUTURE:** behavior/maneuver planning, local trajectory planning, and trajectory tracking/control. The global coarse route is nominal map geometry, not a dynamically feasible control trajectory. Existing reactive controllers do not complete this pipeline.
 
@@ -81,7 +82,7 @@ The current critical path preserves explicit ROS2 interfaces between local lane 
 | Local environment representation | Rolling perception-derived vector LaneMap |
 | Global route planning | OpenDRIVE topology, sampled directed graph, ego/goal graph association, A*, and RoutePlan |
 | Visualization / operations | Planning visualization, Foxglove frames, and startup tooling |
-| Next integration | RoutePlan ↔ LaneMap association **[NEXT; not implemented]** |
+| Route–lane association | RoutePlan ↔ LaneMap association with temporal confirmation and evidence provenance **[diagnostics only]** |
 
 Current critical-path ROS2 packages:
 

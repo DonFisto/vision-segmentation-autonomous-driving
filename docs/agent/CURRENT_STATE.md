@@ -4,7 +4,7 @@ Last synchronized: 2026-09-16. Source checkpoint: `7b54639` on `feature/route-la
 
 ## Current milestone
 
-Route-ready lane mapping and global route planning are implemented and development-runtime validated. RoutePlan ↔ LaneMap association is NEXT and absent. This is an educational modular prototype, not a completed route-to-actuation loop.
+Route-ready lane mapping and global route planning are implemented and development-runtime validated. RoutePlan ↔ LaneMap association is NEXT and absent. *(Superseded 2026-11-08: the association layer is now implemented on this branch as observability-only diagnostics; see the README's Project Status.)* This is an educational modular prototype, not a completed route-to-actuation loop.
 
 Evidence precedence: current source → Git history → checked-in diagnostics/material → runtime observations supplied for this refresh → older documentation. No CARLA run, inference, build, or implementation tests were performed during this pass. Runtime observations are supplied evidence, not newly reproduced results. See the [dated report](reports/2026-09-16-routing-documentation-refresh.md).
 
