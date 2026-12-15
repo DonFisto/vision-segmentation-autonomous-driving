@@ -19,6 +19,7 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
+            'local_trajectory_planner_node = local_trajectory_planner.local_trajectory_planner_node:main',
         ],
     },
 )
