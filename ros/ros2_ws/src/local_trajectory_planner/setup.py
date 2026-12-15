@@ -17,7 +17,6 @@ setup(
     maintainer_email='daniel.mcvg@gmail.com',
     description='Graph-based local trajectory planning for autonomous driving',
     license='MIT',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
         ],
