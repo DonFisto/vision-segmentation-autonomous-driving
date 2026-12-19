@@ -37,6 +37,8 @@ setup(
             "planning_visualization.global_lane_graph_visualizer_node:main",
             "foxglove_world_visualizer_node = "
             "planning_visualization.foxglove_world_visualizer_node:main",
+            "trajectory_visualizer_node = "
+            "planning_visualization.trajectory_visualizer_node:main",
         ],
     },
 )
